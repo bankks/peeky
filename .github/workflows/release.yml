@@ -1,16 +1,13 @@
-# Release workflow — placeholder
-# This file documents the intended CI/CD setup.
-# A full automated release pipeline requires Apple Developer credentials
-# configured as GitHub repository secrets. Set up manually before first release.
+# Builds Peeky ad-hoc signed (free route, no Apple Developer Program account)
+# and publishes dist/Peeky.zip as a GitHub Release asset on every v*.*.* tag.
 #
-# Required secrets:
+# Graduating to a notarized .dmg later just needs these secrets added and the
+# build step swapped for the signed+notarized flow — see PLAN.md §6 locally:
 #   APPLE_DEVELOPER_CERTIFICATE    - Base64-encoded .p12 Developer ID certificate
 #   APPLE_DEVELOPER_CERTIFICATE_PASSWORD - Certificate password
 #   APPLE_ID                       - Apple ID for notarization
 #   APPLE_TEAM_ID                  - 10-character team ID
 #   APPLE_APP_SPECIFIC_PASSWORD    - App-specific password for notarytool
-#
-# Manual release process: run scripts/build-dist.sh and attach dist/Peeky.zip to the GitHub Release.
 
 name: Release
 
@@ -28,22 +25,18 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app
 
-      - name: Build Archive
-        run: |
-          xcodebuild archive \
-            -project Peeky.xcodeproj \
-            -scheme Peeky \
-            -archivePath build/Peeky.xcarchive \
-            -configuration Release
+      - name: Install xcodegen
+        run: brew install xcodegen
 
-      # Notarization and DMG creation steps require secrets to be configured.
-      # Run scripts/build-dist.sh locally and attach dist/Peeky.zip to the release.
+      - name: Build ad-hoc signed .zip
+        run: ./scripts/build-dist.sh
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
         if: startsWith(github.ref, 'refs/tags/')
         with:
-          draft: true
-          generate_release_notes: false
+          draft: false
+          generate_release_notes: true
+          files: dist/Peeky.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

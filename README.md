@@ -1,13 +1,16 @@
-# Peeky
+<div align="center">
+  <img src="docs/assets/logo.png" alt="Peeky" width="160" />
+</div>
 
-<!-- DEMO GIF — replace this placeholder with the actual demo before launch -->
-<!-- ![Peeky demo: pressing Space on a .md file shows beautiful rendered Markdown](docs/assets/demo.gif) -->
+# Peeky
 
 > **Press Space. See beautiful Markdown.**
 
 ![macOS 12+](https://img.shields.io/badge/macOS-12%2B-blue)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 ![Version](https://img.shields.io/github/v/release/bankks/peeky?label=version)
+
+![Finder showing a .md file with and without Peeky, side by side](docs/assets/preview.png)
 
 ---
 

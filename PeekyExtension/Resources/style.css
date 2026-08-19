@@ -1,0 +1,248 @@
+/* ============================================================
+   Peeky — Quick Look Markdown Stylesheet
+   Light/dark via CSS custom properties + prefers-color-scheme
+   ============================================================ */
+
+:root {
+  --bg:              #ffffff;
+  --text:            #1f2328;
+  --muted:           #57606a;
+  --border:          #d0d7de;
+  --code-bg:         #f6f8fa;
+  --code-border:     #d0d7de;
+  --code-text:       #1f2328;
+  --heading-border:  #d0d7de;
+  --table-header-bg: #f6f8fa;
+  --bq-border:       #d0d7de;
+  --bq-text:         #57606a;
+  --link:            #0969da;
+  --hr:              #d0d7de;
+  --task-check:      #0969da;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:              #0d1117;
+    --text:            #e6edf3;
+    --muted:           #7d8590;
+    --border:          #30363d;
+    --code-bg:         #161b22;
+    --code-border:     #30363d;
+    --code-text:       #e6edf3;
+    --heading-border:  #21262d;
+    --table-header-bg: #161b22;
+    --bq-border:       #3d444d;
+    --bq-text:         #9198a1;
+    --link:            #4493f8;
+    --hr:              #21262d;
+    --task-check:      #388bfd;
+  }
+}
+
+/* ---- Reset & base ---- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Layout ---- */
+
+.markdown-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 28px 64px;
+  word-wrap: break-word;
+}
+
+/* ---- Headings ---- */
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.markdown-body h1 { font-size: 2em;    border-bottom: 1px solid var(--heading-border); padding-bottom: 0.3em; }
+.markdown-body h2 { font-size: 1.5em;  border-bottom: 1px solid var(--heading-border); padding-bottom: 0.3em; }
+.markdown-body h3 { font-size: 1.25em; }
+.markdown-body h4 { font-size: 1em;    }
+.markdown-body h5 { font-size: 0.875em; }
+.markdown-body h6 { font-size: 0.85em;  color: var(--muted); }
+
+/* ---- Body text ---- */
+
+.markdown-body p { margin: 0 0 1em; }
+.markdown-body strong { font-weight: 600; }
+.markdown-body em { font-style: italic; }
+.markdown-body del { text-decoration: line-through; color: var(--muted); }
+
+/* ---- Links ---- */
+
+.markdown-body a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.markdown-body a:hover {
+  border-bottom-color: var(--link);
+}
+
+/* ---- Lists ---- */
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 2em;
+  margin: 0 0 1em;
+}
+.markdown-body li { margin-bottom: 0.25em; }
+.markdown-body li + li { margin-top: 0.1em; }
+.markdown-body ul ul,
+.markdown-body ul ol,
+.markdown-body ol ul,
+.markdown-body ol ol {
+  margin-bottom: 0;
+}
+
+/* ---- Task lists ---- */
+
+.markdown-body .task-list-item {
+  list-style: none;
+  margin-left: -1.6em;
+}
+.markdown-body .task-list-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1em;
+  height: 1em;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  background: var(--bg);
+}
+.markdown-body .task-list-item input[type="checkbox"]:checked {
+  background: var(--task-check);
+  border-color: var(--task-check);
+}
+.markdown-body .task-list-item input[type="checkbox"]:checked::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  width: 5px;
+  height: 8px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* ---- Blockquotes ---- */
+
+.markdown-body blockquote {
+  border-left: 4px solid var(--bq-border);
+  margin: 0 0 1em;
+  padding: 0.5em 1em;
+  color: var(--bq-text);
+}
+.markdown-body blockquote > *:last-child { margin-bottom: 0; }
+
+/* ---- Code ---- */
+
+.markdown-body code {
+  font-family: "SF Mono", SFMono-Regular, ui-monospace, "Cascadia Mono", Menlo, monospace;
+  font-size: 0.875em;
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--code-border);
+}
+
+.markdown-body pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  padding: 16px;
+  overflow-x: auto;
+  margin: 0 0 1em;
+  line-height: 1.5;
+}
+.markdown-body pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.875em;
+  white-space: pre;
+}
+
+/* ---- Tables ---- */
+
+.markdown-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 1em;
+  display: block;
+  overflow-x: auto;
+}
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+.markdown-body th {
+  background: var(--table-header-bg);
+  font-weight: 600;
+}
+.markdown-body tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--code-bg) 50%, transparent);
+}
+
+/* ---- Images ---- */
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto 1em;
+}
+
+/* ---- Horizontal rule ---- */
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--hr);
+  margin: 2em 0;
+}
+
+/* ---- Highlight.js theme overrides ---- */
+/* Using GitHub-style colors that complement our palette */
+
+.hljs {
+  background: transparent !important;
+  color: inherit;
+}

@@ -1,0 +1,511 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AD60828DA62B449FD9DF8AD /* style.css in Resources */ = {isa = PBXBuildFile; fileRef = 53E0B3AF47016253710E9852 /* style.css */; };
+		0BDFD8A68D0701FD072BB247 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71126D3AF473B461D240C2B7 /* PreviewViewController.swift */; };
+		13A088937C7F5FDF9F6D0627 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8951E1B5AA1C1219D4055BD1 /* AppState.swift */; };
+		24956F445CC883D365F25A25 /* MenuBarContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 262AA51641D1604C84C79D45 /* MenuBarContent.swift */; };
+		72C65D34534DDD59741D1F1F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C1C6C999D50F893D3529CD /* SettingsView.swift */; };
+		8E86A32216795D979F3B9512 /* libcmark_gfm in Frameworks */ = {isa = PBXBuildFile; productRef = DB118D522CF2159108B25990 /* libcmark_gfm */; };
+		95C6B333F7E7C34D3635D391 /* MarkdownRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B117C30D9A68686FCA97DA7F /* MarkdownRenderer.swift */; };
+		9B30F85B15D5B075FA8DAAD4 /* ImageInliner.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBEDA507E05478F70A6180C6 /* ImageInliner.swift */; };
+		B0AA3D3FBFAE24EB3E4B40E1 /* PeekyExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4D67A98E166DF752BA54BA3B /* PeekyExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B6875E12A49A5A49CFB182BF /* highlight.min.js in Resources */ = {isa = PBXBuildFile; fileRef = BF9A9287A4C296B3DD6FE7AA /* highlight.min.js */; };
+		C6387B8FED76C5C947A43DA6 /* PeekyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D0F4E0E38C31EE02438CBD /* PeekyApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2ED9CB947F94D45FBEBA944E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B9D2DC0C5E8DCDEC143C6EAD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 85FFD45FE1CE5EE6631AC831;
+			remoteInfo = PeekyExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E8440787624D2FC7F464E03C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B0AA3D3FBFAE24EB3E4B40E1 /* PeekyExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		262AA51641D1604C84C79D45 /* MenuBarContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarContent.swift; sourceTree = "<group>"; };
+		35C1C6C999D50F893D3529CD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3C085C40CB9BC55C7BA7DCDA /* Peeky.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Peeky.entitlements; sourceTree = "<group>"; };
+		4D67A98E166DF752BA54BA3B /* PeekyExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PeekyExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		53E0B3AF47016253710E9852 /* style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = style.css; sourceTree = "<group>"; };
+		71126D3AF473B461D240C2B7 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
+		8951E1B5AA1C1219D4055BD1 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		9572F84438938ECD2736B08B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B117C30D9A68686FCA97DA7F /* MarkdownRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownRenderer.swift; sourceTree = "<group>"; };
+		BF9A9287A4C296B3DD6FE7AA /* highlight.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = highlight.min.js; sourceTree = "<group>"; };
+		C5D0F4E0E38C31EE02438CBD /* PeekyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeekyApp.swift; sourceTree = "<group>"; };
+		CA4D9BCCF5DCC02A8B1CABBF /* PeekyExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PeekyExtension.entitlements; sourceTree = "<group>"; };
+		CBEDA507E05478F70A6180C6 /* ImageInliner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageInliner.swift; sourceTree = "<group>"; };
+		D3F85ECF69DBE19E1FAC7F5D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E6D2FA0B3655A09CA6CE56DF /* Peeky.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Peeky.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1476E04D4EC337F73ADA2428 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E86A32216795D979F3B9512 /* libcmark_gfm in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2129C1A383887E2523B906E8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BF9A9287A4C296B3DD6FE7AA /* highlight.min.js */,
+				53E0B3AF47016253710E9852 /* style.css */,
+			);
+			name = Resources;
+			path = PeekyExtension/Resources;
+			sourceTree = "<group>";
+		};
+		815C558949D08607D837986C /* Peeky */ = {
+			isa = PBXGroup;
+			children = (
+				8951E1B5AA1C1219D4055BD1 /* AppState.swift */,
+				9572F84438938ECD2736B08B /* Info.plist */,
+				262AA51641D1604C84C79D45 /* MenuBarContent.swift */,
+				3C085C40CB9BC55C7BA7DCDA /* Peeky.entitlements */,
+				C5D0F4E0E38C31EE02438CBD /* PeekyApp.swift */,
+				35C1C6C999D50F893D3529CD /* SettingsView.swift */,
+			);
+			path = Peeky;
+			sourceTree = "<group>";
+		};
+		818E7C2430271DDEED002368 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E6D2FA0B3655A09CA6CE56DF /* Peeky.app */,
+				4D67A98E166DF752BA54BA3B /* PeekyExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C109C62363606DC52D01E601 /* PeekyExtension */ = {
+			isa = PBXGroup;
+			children = (
+				CBEDA507E05478F70A6180C6 /* ImageInliner.swift */,
+				D3F85ECF69DBE19E1FAC7F5D /* Info.plist */,
+				B117C30D9A68686FCA97DA7F /* MarkdownRenderer.swift */,
+				CA4D9BCCF5DCC02A8B1CABBF /* PeekyExtension.entitlements */,
+				71126D3AF473B461D240C2B7 /* PreviewViewController.swift */,
+			);
+			path = PeekyExtension;
+			sourceTree = "<group>";
+		};
+		DC0FBAB0F8BD422705DEBF4C = {
+			isa = PBXGroup;
+			children = (
+				815C558949D08607D837986C /* Peeky */,
+				C109C62363606DC52D01E601 /* PeekyExtension */,
+				2129C1A383887E2523B906E8 /* Resources */,
+				818E7C2430271DDEED002368 /* Products */,
+			);
+			indentWidth = 4;
+			sourceTree = "<group>";
+			tabWidth = 4;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		48E641862FED8AC76E1358A7 /* Peeky */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14A8D465B7C66EB421162BF2 /* Build configuration list for PBXNativeTarget "Peeky" */;
+			buildPhases = (
+				3A9D315394C08D8CC1D721F5 /* Sources */,
+				E8440787624D2FC7F464E03C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B9D1CA6926D1846245B46D76 /* PBXTargetDependency */,
+			);
+			name = Peeky;
+			packageProductDependencies = (
+			);
+			productName = Peeky;
+			productReference = E6D2FA0B3655A09CA6CE56DF /* Peeky.app */;
+			productType = "com.apple.product-type.application";
+		};
+		85FFD45FE1CE5EE6631AC831 /* PeekyExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12C977C7A5C83A4E7948CC05 /* Build configuration list for PBXNativeTarget "PeekyExtension" */;
+			buildPhases = (
+				C7815254566E8163CDD93EFF /* Sources */,
+				9DDCF9E570058FDED10ECF47 /* Resources */,
+				1476E04D4EC337F73ADA2428 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PeekyExtension;
+			packageProductDependencies = (
+				DB118D522CF2159108B25990 /* libcmark_gfm */,
+			);
+			productName = PeekyExtension;
+			productReference = 4D67A98E166DF752BA54BA3B /* PeekyExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B9D2DC0C5E8DCDEC143C6EAD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					48E641862FED8AC76E1358A7 = {
+						ProvisioningStyle = Automatic;
+					};
+					85FFD45FE1CE5EE6631AC831 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 424FDFB02925D216C395D640 /* Build configuration list for PBXProject "Peeky" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DC0FBAB0F8BD422705DEBF4C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				94F068B2B3DD79A1CD4068DF /* XCRemoteSwiftPackageReference "libcmark_gfm" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 818E7C2430271DDEED002368 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				48E641862FED8AC76E1358A7 /* Peeky */,
+				85FFD45FE1CE5EE6631AC831 /* PeekyExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9DDCF9E570058FDED10ECF47 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B6875E12A49A5A49CFB182BF /* highlight.min.js in Resources */,
+				0AD60828DA62B449FD9DF8AD /* style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3A9D315394C08D8CC1D721F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13A088937C7F5FDF9F6D0627 /* AppState.swift in Sources */,
+				24956F445CC883D365F25A25 /* MenuBarContent.swift in Sources */,
+				C6387B8FED76C5C947A43DA6 /* PeekyApp.swift in Sources */,
+				72C65D34534DDD59741D1F1F /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7815254566E8163CDD93EFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B30F85B15D5B075FA8DAAD4 /* ImageInliner.swift in Sources */,
+				95C6B333F7E7C34D3635D391 /* MarkdownRenderer.swift in Sources */,
+				0BDFD8A68D0701FD072BB247 /* PreviewViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B9D1CA6926D1846245B46D76 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 85FFD45FE1CE5EE6631AC831 /* PeekyExtension */;
+			targetProxy = 2ED9CB947F94D45FBEBA944E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		464FC7559F8A840CDDD375CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		4D62F184D0C09C11F0EE83C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PeekyExtension/PeekyExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = PeekyExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.peeky.app.extension;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		5CA627B937CD4500EBBD7603 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = PeekyExtension/PeekyExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = PeekyExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.peeky.app.extension;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		AFFAA1707BF7CECB1AF81532 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Peeky/Peeky.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Peeky/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.peeky.app;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C8BF90F8A8EC19377EC042ED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		EB5EB0C3ED92BCBA5389DFF6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Peeky/Peeky.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Peeky/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.peeky.app;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12C977C7A5C83A4E7948CC05 /* Build configuration list for PBXNativeTarget "PeekyExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D62F184D0C09C11F0EE83C1 /* Debug */,
+				5CA627B937CD4500EBBD7603 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		14A8D465B7C66EB421162BF2 /* Build configuration list for PBXNativeTarget "Peeky" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EB5EB0C3ED92BCBA5389DFF6 /* Debug */,
+				AFFAA1707BF7CECB1AF81532 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		424FDFB02925D216C395D640 /* Build configuration list for PBXProject "Peeky" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C8BF90F8A8EC19377EC042ED /* Debug */,
+				464FC7559F8A840CDDD375CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		94F068B2B3DD79A1CD4068DF /* XCRemoteSwiftPackageReference "libcmark_gfm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/KristopherGBaker/libcmark_gfm";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.29.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DB118D522CF2159108B25990 /* libcmark_gfm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 94F068B2B3DD79A1CD4068DF /* XCRemoteSwiftPackageReference "libcmark_gfm" */;
+			productName = libcmark_gfm;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B9D2DC0C5E8DCDEC143C6EAD /* Project object */;
+}

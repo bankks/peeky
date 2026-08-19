@@ -1,0 +1,63 @@
+name: Feature Request
+description: Suggest a new feature or improvement
+labels: ["type: feature", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, please check [GitHub Discussions → Ideas](../../discussions/categories/ideas) to see if this has already been suggested. You can vote on existing ideas with 👍 — that's more useful than duplicate requests.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Feature summary
+      description: One sentence describing what you want.
+      placeholder: "Support for .mdx files (Markdown with JSX)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: |
+        Write this as a Jobs to Be Done statement if possible:
+        "When I [situation], I want to [action], so that [benefit]."
+      placeholder: |
+        When I'm working on a Next.js documentation site, I want to preview .mdx files with Peeky, so that I don't have to open VS Code just to read a doc file.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How do you think this should work? Describe the expected behavior.
+      placeholder: "Peeky should register for the .mdx file extension UTI and render the Markdown content, ignoring JSX/import syntax it can't render."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Are there workarounds or other approaches you've tried?
+
+  - type: dropdown
+    id: importance
+    attributes:
+      label: How important is this to your workflow?
+      options:
+        - Nice to have — I could live without it
+        - Would use daily — this would meaningfully improve my workflow
+        - Blocking — I can't use Peeky effectively without this
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: related
+    attributes:
+      label: Is this related to a specific file format or Markdown syntax?
+      options:
+        - label: Yes — I've described it in the solution field above
+        - label: No — this is a general feature

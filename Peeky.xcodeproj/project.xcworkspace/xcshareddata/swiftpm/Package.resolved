@@ -1,0 +1,15 @@
+{
+  "originHash" : "41c1a516dec715fa8464bad8f498b7c5eb67e1b01ddf2f88a87184d5861a43fc",
+  "pins" : [
+    {
+      "identity" : "libcmark_gfm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/KristopherGBaker/libcmark_gfm",
+      "state" : {
+        "revision" : "adfab58d571f9e8d1447e7e876ca381d7f0f6cdb",
+        "version" : "0.29.4"
+      }
+    }
+  ],
+  "version" : 3
+}

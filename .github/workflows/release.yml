@@ -1,0 +1,49 @@
+# Release workflow — placeholder
+# This file documents the intended CI/CD setup.
+# A full automated release pipeline requires Apple Developer credentials
+# configured as GitHub repository secrets. Set up manually before first release.
+#
+# Required secrets:
+#   APPLE_DEVELOPER_CERTIFICATE    - Base64-encoded .p12 Developer ID certificate
+#   APPLE_DEVELOPER_CERTIFICATE_PASSWORD - Certificate password
+#   APPLE_ID                       - Apple ID for notarization
+#   APPLE_TEAM_ID                  - 10-character team ID
+#   APPLE_APP_SPECIFIC_PASSWORD    - App-specific password for notarytool
+#
+# Manual release process: run scripts/build-dist.sh and attach dist/Peeky.zip to the GitHub Release.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app
+
+      - name: Build Archive
+        run: |
+          xcodebuild archive \
+            -project Peeky.xcodeproj \
+            -scheme Peeky \
+            -archivePath build/Peeky.xcarchive \
+            -configuration Release
+
+      # Notarization and DMG creation steps require secrets to be configured.
+      # Run scripts/build-dist.sh locally and attach dist/Peeky.zip to the release.
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          draft: true
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

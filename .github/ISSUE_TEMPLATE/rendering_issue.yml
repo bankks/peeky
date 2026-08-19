@@ -1,0 +1,79 @@
+name: Rendering Issue
+description: A specific Markdown element or syntax doesn't render correctly
+labels: ["type: bug", "rendering", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template when Peeky renders Markdown incorrectly — for example, a code block that isn't highlighted, a table that's malformed, or an image that doesn't appear.
+
+        For general bugs (blank preview, crash, installation issues), use the **Bug Report** template instead.
+
+  - type: textarea
+    id: markdown-input
+    attributes:
+      label: Markdown that renders incorrectly
+      description: Paste the minimal Markdown that demonstrates the rendering problem.
+      render: markdown
+      placeholder: |
+        | Column A | Column B |
+        |---|---|
+        | Value 1  | Value 2  |
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-render
+    attributes:
+      label: Expected rendering
+      description: Describe what it should look like, or paste a screenshot from GitHub.com, VS Code, or another reference renderer.
+      placeholder: "The table should render with visible borders and two columns. Column headers should be bold."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-render
+    attributes:
+      label: Actual rendering in Peeky
+      description: Describe what Peeky shows, or attach a screenshot.
+      placeholder: "The table renders as plain text — the pipe characters are visible and there are no borders."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: github-renders
+    attributes:
+      label: Does this syntax render correctly on GitHub.com?
+      description: Paste the same Markdown in a GitHub comment or README to test.
+      options:
+        - "Yes — GitHub renders it correctly"
+        - "No — GitHub also renders it incorrectly"
+        - "Not sure / haven't tested"
+    validations:
+      required: true
+
+  - type: input
+    id: peeky-version
+    attributes:
+      label: Peeky version
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: macos-version
+    attributes:
+      label: macOS version
+      options:
+        - macOS 15 Sequoia
+        - macOS 14 Sonoma
+        - macOS 13 Ventura
+        - macOS 12 Monterey
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Screenshots, links to reference specifications, or other relevant details.

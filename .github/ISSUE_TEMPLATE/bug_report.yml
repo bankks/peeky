@@ -1,0 +1,102 @@
+name: Bug Report
+description: Something isn't working correctly
+labels: ["type: bug", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. The more detail you provide, the faster we can fix it.
+
+  - type: dropdown
+    id: macos-version
+    attributes:
+      label: macOS Version
+      options:
+        - macOS 15 Sequoia
+        - macOS 14 Sonoma
+        - macOS 13 Ventura
+        - macOS 12 Monterey
+        - macOS 11 Big Sur (not officially supported)
+    validations:
+      required: true
+
+  - type: input
+    id: peeky-version
+    attributes:
+      label: Peeky Version
+      description: Find this in Peeky.app → About Peeky, or check the filename of the DMG you downloaded.
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Installation Method
+      options:
+        - DMG (downloaded from GitHub Releases)
+        - Built from source (Xcode)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mac-chip
+    attributes:
+      label: Mac Chip
+      options:
+        - Apple Silicon (M1/M2/M3/M4)
+        - Intel
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug. What did you see?
+      placeholder: "When I press Space on a .md file, the Quick Look panel opens but shows a blank white screen instead of rendered content."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      placeholder: "The .md file should render as formatted Markdown."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Enable Peeky extension in System Settings
+        2. Open Finder and navigate to a .md file
+        3. Press Space
+        4. See blank panel
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample-file
+    attributes:
+      label: Sample Markdown that reproduces the bug
+      description: Paste a minimal .md file that demonstrates the problem. This is the most useful thing you can provide.
+      render: markdown
+      placeholder: |
+        # Heading
+
+        Some text that doesn't render.
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: If applicable, drag screenshots here. A screenshot of the broken preview is very helpful.
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Anything else that might be relevant — other Quick Look extensions installed, specific Markdown file characteristics, etc.

@@ -1,0 +1,15 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+
+# Build output
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Node (videos/ tooling, if reintroduced)
+node_modules/

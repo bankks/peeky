@@ -1,0 +1,118 @@
+name: Peeky
+options:
+  deploymentTarget:
+    macOS: "12.0"
+  xcodeVersion: "15"
+  generateEmptyDirectories: true
+  indentWidth: 4
+  tabWidth: 4
+
+settings:
+  MARKETING_VERSION: "1.0.0"
+  CURRENT_PROJECT_VERSION: "1"
+  SWIFT_VERSION: "5.9"
+
+packages:
+  libcmark_gfm:
+    url: https://github.com/KristopherGBaker/libcmark_gfm
+    from: "0.29.0"
+
+targets:
+
+  # ── Container App ──────────────────────────────────────────────────
+  Peeky:
+    type: application
+    platform: macOS
+    deploymentTarget: "12.0"
+    sources:
+      - path: Peeky
+    info:
+      path: Peeky/Info.plist
+      properties:
+        # Hide from Dock and application switcher — menu bar agent only
+        LSUIElement: true
+        NSHumanReadableCopyright: "Copyright © 2025 Peeky Contributors. MIT License."
+        NSPrincipalClass: NSApplication
+        # LaunchServices resolves UTI declarations from the top-level container app,
+        # not reliably from a nested .appex — declare it here too (not just in the
+        # extension's Info.plist) so Peeky doesn't depend on some other installed
+        # app having already taught the system what net.daringfireball.markdown is.
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: net.daringfireball.markdown
+            UTTypeDescription: Markdown Document
+            UTTypeConformsTo:
+              - public.plain-text
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - md
+                - markdown
+                - mdown
+                - mkd
+                - mkdn
+    entitlements:
+      path: Peeky/Peeky.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.peeky.app
+      CODE_SIGN_STYLE: Automatic
+      ENABLE_HARDENED_RUNTIME: YES
+    dependencies:
+      - target: PeekyExtension
+        embed: true
+
+  # ── Quick Look Extension ────────────────────────────────────────────
+  PeekyExtension:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "12.0"
+    sources:
+      - path: PeekyExtension
+        excludes:
+          - Resources
+      - path: PeekyExtension/Resources/style.css
+        buildPhase: resources
+      - path: PeekyExtension/Resources/highlight.min.js
+        buildPhase: resources
+    info:
+      path: PeekyExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Peeky
+        # macOS resolves .md files to net.daringfireball.markdown, not public.markdown —
+        # import it explicitly so Peeky works even if no other app has declared it.
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: net.daringfireball.markdown
+            UTTypeDescription: Markdown Document
+            UTTypeConformsTo:
+              - public.plain-text
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - md
+                - markdown
+                - mdown
+                - mkd
+                - mkdn
+        NSExtension:
+          NSExtensionAttributes:
+            QLSupportedContentTypes:
+              - net.daringfireball.markdown
+              - public.markdown
+          NSExtensionPointIdentifier: com.apple.quicklook.preview
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PreviewViewController
+    entitlements:
+      path: PeekyExtension/PeekyExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-only: true
+        # Required for WKWebView to work at all inside a sandboxed extension, even for
+        # 100% local/offline content — its out-of-process WebContent helper needs this
+        # entitlement just to complete its internal XPC handshake. Long-standing Apple/
+        # WebKit platform quirk (see FB6993802 / webkit.org bug 219632), not something
+        # Peeky can avoid while using WKWebView. Peeky itself makes no network requests.
+        com.apple.security.network.client: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.peeky.app.extension
+      CODE_SIGN_STYLE: Automatic
+      ENABLE_HARDENED_RUNTIME: YES
+    dependencies:
+      - package: libcmark_gfm

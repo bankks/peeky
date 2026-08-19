@@ -25,9 +25,6 @@ jobs:
       - name: Select Xcode
         run: sudo xcode-select -s /Applications/Xcode.app
 
-      - name: Install xcodegen
-        run: brew install xcodegen
-
       - name: Build ad-hoc signed .zip
         run: ./scripts/build-dist.sh
 

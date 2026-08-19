@@ -20,8 +20,12 @@ ZIP_NAME=Peeky.zip
 rm -rf "$DERIVED_DATA" "$DIST_DIR"
 mkdir -p "$DIST_DIR"
 
-echo "==> Regenerating Xcode project"
-xcodegen generate
+if command -v xcodegen >/dev/null 2>&1; then
+  echo "==> Regenerating Xcode project"
+  xcodegen generate
+else
+  echo "==> xcodegen not installed, building from the committed Peeky.xcodeproj as-is"
+fi
 
 echo "==> Building Release (ad-hoc signed)"
 xcodebuild -project Peeky.xcodeproj -scheme Peeky -configuration Release \

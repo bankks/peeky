@@ -27,6 +27,22 @@ else
   echo "==> xcodegen not installed, building from the committed Peeky.xcodeproj as-is"
 fi
 
+# Swift Package resolution (libcmark_gfm) hits GitHub over the network and is
+# flaky on CI runners ("too many retries") — resolve separately with retries
+# before the actual build, which doesn't need network access once resolved.
+echo "==> Resolving Swift Package dependencies"
+for attempt in 1 2 3; do
+  if xcodebuild -resolvePackageDependencies -project Peeky.xcodeproj -scheme Peeky; then
+    break
+  fi
+  if [ "$attempt" = 3 ]; then
+    echo "==> Package resolution failed after 3 attempts" >&2
+    exit 1
+  fi
+  echo "==> Resolution attempt $attempt failed, retrying in 10s..."
+  sleep 10
+done
+
 echo "==> Building Release (ad-hoc signed)"
 xcodebuild -project Peeky.xcodeproj -scheme Peeky -configuration Release \
   -derivedDataPath "$DERIVED_DATA" \
